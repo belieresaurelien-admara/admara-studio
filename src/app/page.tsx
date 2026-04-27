@@ -1,65 +1,143 @@
+import { Metadata } from "next";
+import { CinematicHero } from "@/components/cinematic-hero";
+import { DesireMarquee } from "@/components/desire-marquee";
+import { ScrollReveal, ScrollStagger, ScrollItem } from "@/components/scroll-reveal";
+import { LookbookCTA } from "@/components/lookbook-cta";
+import { MagneticButton } from "@/components/magnetic-button";
+import { pillars } from "@/lib/pillars";
 import Image from "next/image";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "ADMARA STUDIO",
+  description:
+    "Where desire becomes art. ADMARA STUDIO connects elite photographers with creative visionaries to produce glamour, editorial, and artistic content.",
+};
+
+export default function HomePage() {
+  const featuredPillars = pillars.slice(0, 4);
+  const services = [
+    {
+      title: "Glamour & Editorial Shoots",
+      description: "High-end fashion and beauty photography directed by industry veterans.",
+      slug: "shoots",
+    },
+    {
+      title: "AI Post-Production",
+      description: "Amplify your narrative with intelligent retouching and creative extensions.",
+      slug: "ai",
+    },
+    {
+      title: "Creative Direction",
+      description: "Full concept development, mood boards, and art direction for your vision.",
+      slug: "direction",
+    },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      <CinematicHero />
+
+      <DesireMarquee text="Glamour. Editorial. Desire." className="border-t border-b border-admara-wine" />
+
+      <section className="py-24 px-6 bg-admara-black">
+        <div className="max-w-7xl mx-auto">
+          <ScrollReveal>
+            <h2 className="font-display text-4xl md:text-6xl font-light italic mb-8">
+              Twelve principles guide every frame.
+            </h2>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.1}>
+            <p className="font-body text-lg text-admara-ivory/80 max-w-2xl mb-16">
+              From light to studio, our aesthetic philosophy is a covenant with craft. Each pillar
+              is a discipline. Together, they create the ADMARA image.
+            </p>
+          </ScrollReveal>
+
+          <ScrollStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {featuredPillars.map((pillar) => (
+              <ScrollItem key={pillar.slug}>
+                <div className="p-6 border border-admara-wine/30 hover:border-admara-champagne transition-colors group cursor-pointer">
+                  <p className="font-caption text-xs tracking-widest uppercase text-admara-champagne mb-3">
+                    {String(pillar.number).padStart(2, "0")}
+                  </p>
+                  <h3 className="font-display text-2xl font-light italic mb-3">{pillar.title}</h3>
+                  <p className="font-body text-sm text-admara-ivory/70 leading-relaxed">
+                    {pillar.catchphrase}
+                  </p>
+                </div>
+              </ScrollItem>
+            ))}
+          </ScrollStagger>
+
+          <ScrollReveal delay={0.2} className="text-center mt-12">
+            <MagneticButton
+              href="/manifesto"
+              className="bg-admara-champagne text-admara-black px-8 py-4 font-caption text-sm tracking-widest uppercase hover:bg-admara-light-champagne transition-colors"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              Read the manifesto
+            </MagneticButton>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      <section className="py-24 px-6 bg-admara-soft-black">
+        <div className="max-w-7xl mx-auto">
+          <ScrollReveal>
+            <h2 className="font-display text-4xl md:text-6xl font-light italic mb-16">
+              Services
+            </h2>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {services.map((service, i) => (
+              <ScrollReveal key={service.slug} delay={i * 0.1}>
+                <div className="space-y-4">
+                  <div className="relative aspect-video mb-6 overflow-hidden rounded-lg">
+                    <Image
+                      src={`/images/services/${service.slug}-placeholder.svg`}
+                      alt={service.title}
+                      width={600}
+                      height={400}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <h3 className="font-display text-2xl font-light italic">{service.title}</h3>
+                  <p className="font-body text-admara-ivory/80 leading-relaxed">{service.description}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <LookbookCTA />
+
+      <section className="relative min-h-[60vh] flex items-center justify-center py-32 px-6 bg-admara-black overflow-hidden">
+        <ScrollReveal className="max-w-4xl text-center">
+          <h2 className="font-display text-5xl md:text-7xl font-light italic mb-8">
+            Ready to collaborate?
+          </h2>
+          <p className="font-body text-xl text-admara-ivory/80 mb-12 max-w-2xl mx-auto">
+            Whether you're a photographer, model, or creative brand, let's craft something
+            unforgettable together.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <MagneticButton
+              href="/photographers"
+              className="bg-admara-champagne text-admara-black px-8 py-4 font-caption text-sm tracking-widest uppercase hover:bg-admara-light-champagne transition-colors"
+            >
+              For photographers
+            </MagneticButton>
+            <MagneticButton
+              href="/models"
+              className="border border-admara-champagne text-admara-champagne px-8 py-4 font-caption text-sm tracking-widest uppercase hover:bg-admara-champagne/10 transition-colors"
+            >
+              For models
+            </MagneticButton>
+          </div>
+        </ScrollReveal>
+      </section>
+    </>
   );
 }
